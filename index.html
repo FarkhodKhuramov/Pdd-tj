@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Штрафы ПДД Таджикистана — Ҷаримаҳои ҚҲР Тоҷикистон</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #0f766e;
+      --primary-hover: #0d5e58;
+      --accent-bg: #ecfdf5;
+      --border: #e2e8f0;
+      --danger-bg: #fef2f2;
+      --danger-text: #b91c1c;
+      --warn-bg: #fffbeb;
+      --warn-text: #b45309;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+      color: #fff;
+      padding: 28px 0 36px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 16px rgba(15, 118, 110, 0.2);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      font-size: 0.92rem;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(0, 0, 0, 0.22);
+      padding: 4px;
+      border-radius: 10px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.85);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .lang-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    .controls-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-top: -12px;
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 18px;
+      align-items: end;
+    }
+
+    @media (max-width: 768px) {
+      .controls-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .control-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .mrp-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mrp-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .mrp-input {
+      width: 115px;
+      padding: 10px 44px 10px 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      border-radius: 10px;
+      outline: none;
+      background: var(--accent-bg);
+    }
+
+    .mrp-unit {
+      position: absolute;
+      right: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--primary);
+      pointer-events: none;
+    }
+
+    .preset-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      padding: 9px 11px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .preset-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 0.98rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    .categories {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 18px;
+      scrollbar-width: thin;
+    }
+
+    .cat-btn {
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .cat-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .cat-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .fines-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .fine-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .fine-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    @media (max-width: 640px) {
+      .fine-card {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+    }
+
+    .fine-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .article-badge {
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .cat-tag {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .fine-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .fine-extra {
+      font-size: 0.84rem;
+      color: var(--danger-text);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    .fine-price-box {
+      text-align: right;
+      min-width: 165px;
+    }
+
+    @media (max-width: 640px) {
+      .fine-price-box {
+        text-align: left;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-top: 1px dashed var(--border);
+        padding-top: 10px;
+      }
+    }
+
+    .fine-amount {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .fine-amount.high {
+      color: var(--danger-text);
+    }
+
+    .fine-mrp {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 16px;
+      background: var(--card);
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon">🚦</div>
+          <div>
+            <h1 id="ui-title">Штрафы ПДД Таджикистана</h1>
+            <div class="subtitle" id="ui-subtitle">Актуальная таблица с расчётом по КоАП РТ</div>
+          </div>
+        </div>
+
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button class="lang-btn active" id="btn-ru" onclick="setLang('ru')">Русский</button>
+          <button class="lang-btn" id="btn-tj" onclick="setLang('tj')">Тоҷикӣ</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls-card">
+      <div class="control-group">
+        <label for="mrp-input" id="ui-mrp-label">Расчётный показатель (РП)</label>
+        <div class="mrp-box">
+          <div class="mrp-input-wrap">
+            <input type="number" id="mrp-input" class="mrp-input" value="78" min="1" max="10000" step="1" />
+            <span class="mrp-unit" id="ui-currency">смн</span>
+          </div>
+          <button class="preset-btn" onclick="setMRP(78)" title="2026 год">78 (2026)</button>
+          <button class="preset-btn" onclick="setMRP(81)" title="2027 год">81 (2027)</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label for="search-input" id="ui-search-label">Быстрый поиск по нарушению или статье</label>
+        <input type="text" id="search-input" class="search-input" placeholder="Например: ремень, скорость, 325, красный..." />
+      </div>
+    </section>
+
+    <nav class="categories" id="categories-bar"></nav>
+
+    <section class="fines-grid" id="fines-list"></section>
+
+    <footer>
+      <p id="ui-footer-note">Проверка штрафов с камер «Неру» / «Шаҳри Бехатар»: <a href="https://neru.dc.tj/" target="_blank" rel="noopener">neru.dc.tj</a></p>
+    </footer>
+  </main>
+
+  <script>
+    let currentLang = 'ru';
+    let currentCat = 'all';
+    let mrpValue = 78;
+
+    const i18n = {
+      ru: {
+        title: "Штрафы ПДД Таджикистана",
+        subtitle: "Актуальная таблица с живым расчётом по КоАП РТ",
+        mrpLabel: "Расчётный показатель (РП)",
+        currency: "смн",
+        searchLabel: "Поиск по нарушению или статье",
+        searchPlaceholder: "Например: ремень, скорость, 325, тонировка...",
+        mrpUnitFull: "показат.",
+        warningOnly: "Предупреждение",
+        empty: "По вашему запросу ничего не найдено",
+        footerNote: 'Проверка штрафов с камер «Неру» / «Шаҳри Бехатар»: <a href="https://neru.dc.tj/" target="_blank" rel="noopener">neru.dc.tj</a>',
+        categories: {
+          all: "Все нарушения",
+          speed: "Скорость и светофор",
+          parking: "Парковка и разметка",
+          safety: "Ремень, телефон, авто",
+          docs: "Документы и номера",
+          tinting: "Тонировка и руль",
+          severe: "Грубые (алкоголь, ДТП)",
+          pedestrian: "Пешеходы и велосипеды"
+        }
+      },
+      tj: {
+        title: "Ҷаримаҳои ҚҲР Тоҷикистон",
+        subtitle: "Ҷадвали ҷаримаҳо бо ҳисоби худкор тибқи КҲМ ҶТ",
+        mrpLabel: "Нишондиҳанда барои ҳисобҳо (НБҲ)",
+        currency: "смн",
+        searchLabel: "Ҷустуҷӯ аз рӯи қоидавайронкунӣ ё модда",
+        searchPlaceholder: "Масалан: тасма, суръат, 325, сиёҳшиша...",
+        mrpUnitFull: "нишондиҳанда",
+        warningOnly: "Огоҳӣ",
+        empty: "Аз рӯи дархости шумо чизе ёфт нашуд",
+        footerNote: 'Санҷиши ҷаримаҳои камераҳои «Неру» / «Шаҳри Бехатар»: <a href="https://neru.dc.tj/" target="_blank" rel="noopener">neru.dc.tj</a>',
+        categories: {
+          all: "Ҳамаи қоидавайронкуниҳо",
+          speed: "Суръат ва чароғак",
+          parking: "Таваққуф ва хатҳо",
+          safety: "Тасма, телефон, ҳолати авто",
+          docs: "Ҳуҷҷатҳо ва рақамҳо",
+          tinting: "Сиёҳшиша ва чамбарак",
+          severe: "Вазнин (мастӣ, садама)",
+          pedestrian: "Пиёдагардон ва велосипед"
+        }
+      }
+    };
+
+    const finesData = [
+      {
+        cat: "speed",
+        art_ru: "ч. 1 ст. 325",
+        art_tj: "қ. 1 м. 325",
+        min: 2, max: 4,
+        ru: "Превышение установленной скорости движения на 10–30 км/ч",
+        tj: "Аз меъёри муқарраршуда баланд кардани суръати ҳаракат ба андозаи 10–30 км/соат"
+      },
+      {
+        cat: "speed",
+        art_ru: "ч. 2 ст. 325",
+        art_tj: "қ. 2 м. 325",
+        min: 3, max: 5,
+        ru: "Превышение скорости более чем на 30 км/ч",
+        tj: "Баланд кардани суръати ҳаракат зиёда аз 30 км/соат"
+      },
+      {
+        cat: "speed",
+        art_ru: "ч. 3 ст. 325",
+        art_tj: "қ. 3 м. 325",
+        min: 12, max: 14,
+        high: true,
+        ru: "Повторное превышение скорости (свыше 30 км/ч) в течение года",
+        tj: "Такроран баланд кардани суръат (зиёда аз 30 км/соат) дар давоми сол"
+      },
+      {
+        cat: "speed",
+        art_ru: "ч. 4 ст. 325",
+        art_tj: "қ. 4 м. 325",
+        min: 3, max: 5,
+        ru: "Нарушение правил обгона, маневрирования (повороты, перестроения), проезда перекрёстков",
+        tj: "Вайрон кардани қоидаҳои пешгузарӣ, манёвр (гардиш, иваз кардани хат) ва убури чорраҳаҳо"
+      },
+      {
+        cat: "speed",
+        art_ru: "ч. 5 ст. 325",
+        art_tj: "қ. 5 м. 325",
+        min: 5, max: 7,
+        ru: "Выезд на встречную полосу или на перекрёсток при образовавшемся заторе",
+        tj: "Баромадан ба хати муқобил ё ба чорраҳа ҳангоми бандшавии роҳ"
+      },
+      {
+        cat: "speed",
+        art_ru: "ч. 3 ст. 324",
+        art_tj: "қ. 3 м. 324",
+        min: 3, max: 5,
+        ru: "Выезд на встречную полосу через разделительную линию разметки",
+        tj: "Баромадан ба хати муқобил бо убури хати ҷудокунанда"
+      },
+      {
+        cat: "speed",
+        art_ru: "ч. 1 ст. 318",
+        art_tj: "қ. 1 м. 318",
+        min: 9, max: 11,
+        high: true,
+        ru: "Проезд на запрещающий (красный) сигнал светофора или жест регулировщика",
+        tj: "Гузаштан аз ишораи манъкунандаи (сурхи) чароғак ё ишораи танзимгар"
+      },
+      {
+        cat: "speed",
+        art_ru: "ч. 2 ст. 318",
+        art_tj: "қ. 2 м. 318",
+        min: 12, max: 14,
+        high: true,
+        ru: "Повторный проезд на красный свет в течение года",
+        tj: "Такроран гузаштан аз чароғаки сурх дар давоми сол"
+      },
+      {
+        cat: "speed",
+        art_ru: "ч. 3 ст. 318",
+        art_tj: "қ. 3 м. 318",
+        min: 15, max: 20,
+        high: true,
+        ru: "Проезд на красный свет 5 и более раз в течение года",
+        tj: "Гузаштан аз чароғаки сурх 5 маротиба ва зиёда аз он дар давоми сол",
+        extra_ru: "Или лишение прав на 6–12 месяцев",
+        extra_tj: "Ё маҳрум кардан аз ҳуқуқи ронандагӣ ба муҳлати 6–12 моҳ"
+      },
+      {
+        cat: "speed",
+        art_ru: "ч. 4 ст. 318",
+        art_tj: "қ. 4 м. 318",
+        min: 6, max: 8,
+        ru: "Непредоставление преимущества спецтранспорту с синим/красным маячком и сиреной",
+        tj: "Роҳ надодан ба нақлиёти махсус бо чароғаки кабуд/сурх ва садои сирена"
+      },
+      {
+        cat: "speed",
+        art_ru: "ч. 1 ст. 326",
+        art_tj: "қ. 1 м. 326",
+        min: 3, max: 5,
+        ru: "Создание аварийной обстановки на дороге",
+        tj: "Ба вуҷуд овардани ҳолати садамавӣ дар роҳ"
+      },
+      {
+        cat: "speed",
+        art_ru: "ч. 2 ст. 326",
+        art_tj: "қ. 2 м. 326",
+        min: 10, max: 15,
+        high: true,
+        ru: "Дрифт, демонстративная опасная езда, намеренное создание помех",
+        tj: "Дрифт, ронандагии намоишкоронаи хатарнок, қасдан халал расонидан"
+      },
+      {
+        cat: "parking",
+        art_ru: "ч. 1 ст. 324",
+        art_tj: "қ. 1 м. 324",
+        min: 0.5, max: 1,
+        ru: "Несоблюдение знаков и разметки, остановка с созданием помех, езда по тротуару, остановка на автобусной полосе",
+        tj: "Риоя накардани аломатҳо ва хатҳои роҳ, таваққуф бо халалрасонӣ, ҳаракат дар пиёдароҳ, таваққуф дар хати автобус"
+      },
+      {
+        cat: "parking",
+        art_ru: "ч. 2 ст. 324",
+        art_tj: "қ. 2 м. 324",
+        min: 2, max: 4,
+        ru: "Стоянка на перекрёстке, пешеходном переходе, во втором ряду и в зоне запрещающих знаков",
+        tj: "Таваққуф дар чорраҳа, гузаргоҳи пиёдагард, қатори дуюм ва зери аломатҳои манъкунанда"
+      },
+      {
+        cat: "parking",
+        art_ru: "ч. 4 ст. 324",
+        art_tj: "қ. 4 м. 324",
+        min: 3, max: 5,
+        ru: "Нарушение знака «Движение грузовых автомобилей запрещено»",
+        tj: "Вайрон кардани талаботи аломати «Ҳаракати автомобилҳои боркаш манъ аст»"
+      },
+      {
+        cat: "parking",
+        art_ru: "ч. 5 ст. 324",
+        art_tj: "қ. 5 м. 324",
+        min: 0.5, max: 1,
+        ru: "Иные нарушения правил дорожного движения",
+        tj: "Дигар вайронкуниҳои қоидаҳои ҳаракат дар роҳ"
+      },
+      {
+        cat: "safety",
+        art_ru: "ч. 1 ст. 317",
+        art_tj: "қ. 1 м. 317",
+        min: 1, max: 2,
+        ru: "Водитель или передний пассажир не пристёгнут ремнём безопасности",
+        tj: "Набастани тасмаи бехатарӣ аз ҷониби ронанда ё мусофири пеш"
+      },
+      {
+        cat: "safety",
+        art_ru: "ч. 2 ст. 317",
+        art_tj: "қ. 2 м. 317",
+        min: 1, max: 2,
+        ru: "Езда на мотоцикле, мопеде, скутере или электросамокате без застёгнутого шлема",
+        tj: "Идора кардани мототсикл, мопед, скутер ё электросамокат бе кулоҳи муҳофизатӣ (шлем)"
+      },
+      {
+        cat: "safety",
+        art_ru: "ч. 5 ст. 310",
+        art_tj: "қ. 5 м. 310",
+        min: 2, max: 3,
+        ru: "Разговор по телефону во время движения без устройства «свободные руки»",
+        tj: "Гуфтугӯ бо телефон ҳангоми ҳаракат бе таҷҳизоти «дастҳои озод»"
+      },
+      {
+        cat: "safety",
+        art_ru: "ч. 3 ст. 310",
+        art_tj: "қ. 3 м. 310",
+        min: 1, max: 2,
+        ru: "Фары или внешние световые приборы, не соответствующие конструкции авто",
+        tj: "Чароғакҳое, ки ба сохти воситаи нақлиёт мувофиқат намекунанд"
+      },
+      {
+        cat: "safety",
+        art_ru: "ч. 2 ст. 310",
+        art_tj: "қ. 2 м. 310",
+        min: 2, max: 3,
+        ru: "Эксплуатация авто на газе с просроченным актом испытания баллона",
+        tj: "Истифодаи нақлиёти газӣ бо санади муҳлаташ гузаштаи санҷиши баллон"
+      },
+      {
+        cat: "safety",
+        art_ru: "ч. 4 ст. 310",
+        art_tj: "қ. 4 м. 310",
+        min: 3, max: 5,
+        ru: "Прямоточный глушитель или выхлопная система, усиливающая шум",
+        tj: "Хомӯшкунаки садои (глушители) ғайристандартӣ, ки садоро баланд мекунад"
+      },
+      {
+        cat: "docs",
+        art_ru: "ч. 1 ст. 338",
+        art_tj: "қ. 1 м. 338",
+        min: 0, max: 0,
+        ru: "Отсутствие при себе документов или управление с просроченным водительским удостоверением",
+        tj: "Надоштани ҳуҷҷатҳо бо худ ё идора кардан бо шаҳодатномаи ронандагии муҳлаташ гузашта"
+      },
+      {
+        cat: "docs",
+        art_ru: "ч. 2 ст. 338",
+        art_tj: "қ. 2 м. 338",
+        min: 1, max: 2,
+        ru: "Повторное управление без документов при себе в течение года",
+        tj: "Такроран идора кардани нақлиёт бе ҳуҷҷатҳо дар давоми сол"
+      },
+      {
+        cat: "docs",
+        art_ru: "ч. 2 ст. 315",
+        art_tj: "қ. 2 м. 315",
+        min: 1, max: 1,
+        ru: "Отсутствие полиса обязательного страхования автогражданской ответственности",
+        tj: "Надоштани полиси суғуртаи ҳатмии нақлиёт"
+      },
+      {
+        cat: "docs",
+        art_ru: "ч. 1 ст. 315",
+        art_tj: "қ. 1 м. 315",
+        min: 3, max: 3,
+        ru: "Управление автомобилем, не прошедшим государственный техосмотр",
+        tj: "Идора кардани автомобиле, ки аз муоинаи техникии давлатӣ нагузаштааст"
+      },
+      {
+        cat: "docs",
+        art_ru: "ч. 3 ст. 312",
+        art_tj: "қ. 3 м. 312",
+        min: 1, max: 2,
+        ru: "Государственный номерной знак не соответствует стандарту или плохо читаем",
+        tj: "Рақами қайди давлатӣ ба стандарт мувофиқ нест ё нохоно аст"
+      },
+      {
+        cat: "docs",
+        art_ru: "ч. 1 ст. 312",
+        art_tj: "қ. 1 м. 312",
+        min: 1, max: 3,
+        ru: "Езда без номерных знаков или со скрытыми/подложными номерами",
+        tj: "Идора кардан бе рақами давлатӣ ё бо рақами пинҳонкардашуда",
+        extra_ru: "Или лишение прав на 3–6 месяцев",
+        extra_tj: "Ё маҳрум кардан аз ҳуқуқи ронандагӣ ба муҳлати 3–6 моҳ"
+      },
+      {
+        cat: "docs",
+        art_ru: "ч. 2 ст. 312",
+        art_tj: "қ. 2 м. 312",
+        min: 8, max: 10,
+        high: true,
+        ru: "Повторная езда без номеров в течение года",
+        tj: "Такроран идора кардан бе рақами давлатӣ дар давоми сол",
+        extra_ru: "Или лишение прав на 6–12 месяцев",
+        extra_tj: "Ё маҳрум кардан аз ҳуқуқи ронандагӣ ба муҳлати 6–12 моҳ"
+      },
+      {
+        cat: "docs",
+        art_ru: "ст. 314",
+        art_tj: "м. 314",
+        min: 3, max: 4,
+        ru: "Управление транспортным средством, не зарегистрированным в установленном порядке",
+        tj: "Идора кардани воситаи нақлиёте, ки тибқи тартиби муқарраршуда ба қайд гирифта нашудааст"
+      },
+      {
+        cat: "tinting",
+        art_ru: "ч. 5 ст. 330",
+        art_tj: "қ. 5 м. 330",
+        min: 10, max: 10,
+        high: true,
+        ru: "Управление автомобилем с правосторонним расположением руля",
+        tj: "Идора кардани автомобиле, ки чамбаракаш дар тарафи рост ҷойгир аст"
+      },
+      {
+        cat: "tinting",
+        art_ru: "ч. 3, 4 ст. 330",
+        art_tj: "қ. 3, 4 м. 330",
+        min: 70, max: 70,
+        high: true,
+        ru: "Тонировка стёкол с превышением норм ГОСТ при наличии разрешения",
+        tj: "Сиёҳ кардани шишаҳо зиёда аз меъёри стандарт ҳангоми доштани иҷозатнома"
+      },
+      {
+        cat: "tinting",
+        art_ru: "ч. 2 ст. 330",
+        art_tj: "қ. 2 м. 330",
+        min: 125, max: 125,
+        high: true,
+        ru: "Тонировка стёкол без специального разрешения",
+        tj: "Сиёҳ кардани шишаҳои автомобил бе иҷозатномаи махсус"
+      },
+      {
+        cat: "tinting",
+        art_ru: "ч. 1 ст. 330",
+        art_tj: "қ. 1 м. 330",
+        min: 150, max: 150,
+        high: true,
+        ru: "Тонированное лобовое стекло, зеркальные стёкла, сплошные шторки",
+        tj: "Сиёҳ кардани шишаи пеш, шишаҳои оинагӣ ё пардаҳои яклухт"
+      },
+      {
+        cat: "severe",
+        art_ru: "ч. 1 ст. 329",
+        art_tj: "қ. 1 м. 329",
+        min: 3, max: 5,
+        ru: "Невыполнение законного требования сотрудника милиции об остановке",
+        tj: "Иҷро накардани талаботи қонунии корманди милитсия оид ба боздоштани нақлиёт",
+        extra_ru: "Или лишение прав на 6–12 месяцев",
+        extra_tj: "Ё маҳрум кардан аз ҳуқуқи ронандагӣ ба муҳлати 6–12 моҳ"
+      },
+      {
+        cat: "severe",
+        art_ru: "ч. 1 ст. 333",
+        art_tj: "қ. 1 м. 333",
+        min: 3, max: 5,
+        ru: "Нарушение ПДД, повлекшее повреждение транспортных средств или имущества (ДТП)",
+        tj: "Вайрон кардани ҚҲР, ки боиси зарар дидани нақлиёт ё молу мулк шудааст (садама)",
+        extra_ru: "Или лишение прав на 3–6 месяцев",
+        extra_tj: "Ё маҳрум кардан аз ҳуқуқи ронандагӣ ба муҳлати 3–6 моҳ"
+      },
+      {
+        cat: "severe",
+        art_ru: "ч. 2 ст. 333",
+        art_tj: "қ. 2 м. 333",
+        min: 10, max: 15,
+        high: true,
+        ru: "ДТП с причинением лёгкого вреда здоровью потерпевшего",
+        tj: "Садамаи нақлиётӣ бо расонидани зарари сабук ба саломатии ҷабрдида",
+        extra_ru: "Или лишение прав до 6 месяцев",
+        extra_tj: "Ё маҳрум кардан аз ҳуқуқи ронандагӣ то 6 моҳ"
+      },
+      {
+        cat: "severe",
+        art_ru: "ст. 334",
+        art_tj: "м. 334",
+        min: 5, max: 7,
+        high: true,
+        ru: "Оставление водителем места дорожно-транспортного происшествия",
+        tj: "Тарк кардани ҷои ҳодисаи роҳу нақлиёт аз ҷониби ронанда",
+        extra_ru: "Или лишение прав на 6–12 месяцев",
+        extra_tj: "Ё маҳрум кардан аз ҳуқуқи ронандагӣ ба муҳлати 6–12 моҳ"
+      },
+      {
+        cat: "severe",
+        art_ru: "ч. 1 ст. 339",
+        art_tj: "қ. 1 м. 339",
+        min: 3, max: 5,
+        high: true,
+        ru: "Уклонение от прохождения медицинского освидетельствования на опьянение",
+        tj: "Саркашӣ кардан аз гузаштани муоинаи тиббӣ барои муайян кардани ҳолати мастӣ"
+      },
+      {
+        cat: "severe",
+        art_ru: "ч. 4 ст. 336",
+        art_tj: "қ. 4 м. 336",
+        min: 50, max: 70,
+        high: true,
+        ru: "Управление транспортным средством без соответствующей категории прав",
+        tj: "Идора кардани воситаи нақлиёт бе доштани категорияи дахлдори ронандагӣ"
+      },
+      {
+        cat: "severe",
+        art_ru: "ч. 2 ст. 336",
+        art_tj: "қ. 2 м. 336",
+        min: 200, max: 200,
+        high: true,
+        ru: "Передача управления автомобилем лицу, не имеющему водительского удостоверения",
+        tj: "Супоридани идораи нақлиёт ба шахсе, ки шаҳодатномаи ронандагӣ надорад",
+        extra_ru: "+ лишение прав на 5 лет",
+        extra_tj: "+ маҳрум кардан аз ҳуқуқи ронандагӣ ба муҳлати 5 сол"
+      },
+      {
+        cat: "severe",
+        art_ru: "ч. 1 ст. 336",
+        art_tj: "қ. 1 м. 336",
+        min: 250, max: 250,
+        high: true,
+        ru: "Управление автомобилем лицом, не имеющим водительского удостоверения",
+        tj: "Идора кардани автомобил аз ҷониби шахсе, ки шаҳодатномаи ронандагӣ надорад"
+      },
+      {
+        cat: "severe",
+        art_ru: "ч. 1 ст. 326(1)",
+        art_tj: "қ. 1 м. 326(1)",
+        min: 250, max: 300,
+        high: true,
+        ru: "Участие в незаконных уличных гонках",
+        tj: "Иштирок дар пойгаҳои ғайриқонунии кӯчагӣ",
+        extra_ru: "+ лишение прав на 2 года",
+        extra_tj: "+ маҳрум кардан аз ҳуқуқи ронандагӣ ба муҳлати 2 сол"
+      },
+      {
+        cat: "severe",
+        art_ru: "ст. 332",
+        art_tj: "м. 332",
+        min: 300, max: 300,
+        high: true,
+        ru: "Управление в состоянии опьянения или передача руля пьяному лицу",
+        tj: "Идора кардани нақлиёт дар ҳолати мастӣ ё супоридани он ба шахси маст",
+        extra_ru: "Или арест 15 суток + лишение прав на 5 лет",
+        extra_tj: "Ё ҳабси маъмурӣ ба муҳлати 15 шабонарӯз + маҳрум кардан аз ҳуқуқ ба 5 сол"
+      },
+      {
+        cat: "pedestrian",
+        art_ru: "ч. 1 ст. 340",
+        art_tj: "қ. 1 м. 340",
+        min: 0.5, max: 0.5,
+        ru: "Переход дороги в неположенном месте или иное нарушение ПДД пешеходом",
+        tj: "Гузаштани роҳ аз ҷои муқаррарнашуда ё дигар вайронкунии ҚҲР аз ҷониби пиёдагард",
+        extra_ru: "Предупреждение или штраф 0,5 показателя",
+        extra_tj: "Огоҳӣ ё ҷарима ба андозаи 0,5 нишондиҳанда"
+      },
+      {
+        cat: "pedestrian",
+        art_ru: "ч. 2 ст. 340",
+        art_tj: "қ. 2 м. 340",
+        min: 1, max: 2,
+        ru: "Неподчинение велосипедиста или водителя мопеда сигналам светофора и знакам",
+        tj: "Итоат накардани велосипедрон ё ронандаи мопед ба ишораҳои чароғак ва аломатҳо"
+      },
+      {
+        cat: "pedestrian",
+        art_ru: "ст. 327",
+        art_tj: "м. 327",
+        min: 1, max: 2,
+        ru: "Создание аварийной ситуации пешеходом или велосипедистом",
+        tj: "Ба вуҷуд овардани ҳолати садамавӣ аз ҷониби пиёдагард ё велосипедрон"
+      },
+      {
+        cat: "pedestrian",
+        art_ru: "ч. 3 ст. 340",
+        art_tj: "қ. 3 м. 340",
+        min: 2, max: 3,
+        ru: "Управление велосипедом или мопедом в состоянии опьянения",
+        tj: "Идора кардани велосипед ё мопед дар ҳолати мастӣ"
+      }
+    ];
+
+    function formatMoney(num) {
+      return Math.round(num * 100) / 100;
+    }
+
+    function formatNumber(n) {
+      return Number.isInteger(n) ? n.toLocaleString('ru-RU') : n.toLocaleString('ru-RU', { maximumFractionDigits: 2 });
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang === 'tj' ? 'tg' : 'ru';
+      document.getElementById('btn-ru').classList.toggle('active', lang === 'ru');
+      document.getElementById('btn-tj').classList.toggle('active', lang === 'tj');
+
+      const t = i18n[lang];
+      document.getElementById('ui-title').textContent = t.title;
+      document.getElementById('ui-subtitle').textContent = t.subtitle;
+      document.getElementById('ui-mrp-label').textContent = t.mrpLabel;
+      document.getElementById('ui-currency').textContent = t.currency;
+      document.getElementById('ui-search-label').textContent = t.searchLabel;
+      document.getElementById('search-input').placeholder = t.searchPlaceholder;
+      document.getElementById('ui-footer-note').innerHTML = t.footerNote;
+
+      renderCategories();
+      renderFines();
+    }
+
+    function setMRP(val) {
+      mrpValue = Math.max(0, parseFloat(val) || 0);
+      document.getElementById('mrp-input').value = mrpValue;
+      renderFines();
+    }
+
+    function setCategory(cat) {
+      currentCat = cat;
+      renderCategories();
+      renderFines();
+    }
+
+    function renderCategories() {
+      const bar = document.getElementById('categories-bar');
+      const cats = i18n[currentLang].categories;
+      bar.innerHTML = Object.entries(cats).map(([key, label]) => `
+        <button class="cat-btn ${currentCat === key ? 'active' : ''}" onclick="setCategory('${key}')">
+          ${label}
+        </button>
+      `).join('');
+    }
+
+    function renderFines() {
+      const list = document.getElementById('fines-list');
+      const query = document.getElementById('search-input').value.trim().toLowerCase();
+      const t = i18n[currentLang];
+
+      const filtered = finesData.filter(item => {
+        const matchCat = currentCat === 'all' || item.cat === currentCat;
+        if (!matchCat) return false;
+        if (!query) return true;
+
+        const text = `${item.ru} ${item.tj} ${item.art_ru} ${item.art_tj}`.toLowerCase();
+        return text.includes(query);
+      });
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="empty-state">${t.empty}</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(item => {
+        const title = currentLang === 'ru' ? item.ru : item.tj;
+        const art = currentLang === 'ru' ? item.art_ru : item.art_tj;
+        const extra = currentLang === 'ru' ? item.extra_ru : item.extra_tj;
+        const catName = t.categories[item.cat];
+
+        let priceHtml = '';
+        let mrpHtml = '';
+
+        if (item.min === 0 && item.max === 0) {
+          priceHtml = `<div class="fine-amount">${t.warningOnly}</div>`;
+          mrpHtml = `<div class="fine-mrp">—</div>`;
+        } else {
+          const sumMin = formatMoney(item.min * mrpValue);
+          const sumMax = formatMoney(item.max * mrpValue);
+
+          const sumText = sumMin === sumMax
+            ? `${formatNumber(sumMin)} ${t.currency}`
+            : `${formatNumber(sumMin)} – ${formatNumber(sumMax)} ${t.currency}`;
+
+          const mrpText = item.min === item.max
+            ? `${formatNumber(item.min)} ${t.mrpUnitFull}`
+            : `${formatNumber(item.min)}–${formatNumber(item.max)} ${t.mrpUnitFull}`;
+
+          priceHtml = `<div class="fine-amount ${item.high ? 'high' : ''}">${sumText}</div>`;
+          mrpHtml = `<div class="fine-mrp">${mrpText}</div>`;
+        }
+
+        return `
+          <article class="fine-card">
+            <div>
+              <div class="fine-meta">
+                <span class="article-badge">${art}</span>
+                <span class="cat-tag">${catName}</span>
+              </div>
+              <div class="fine-title">${title}</div>
+              ${extra ? `<div class="fine-extra">${extra}</div>` : ''}
+            </div>
+            <div class="fine-price-box">
+              ${priceHtml}
+              ${mrpHtml}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('mrp-input').addEventListener('input', (e) => {
+      mrpValue = Math.max(0, parseFloat(e.target.value) || 0);
+      renderFines();
+    });
+
+    document.getElementById('search-input').addEventListener('input', renderFines);
+
+    setLang('ru');
+  </script>
+</body>
+</html>
